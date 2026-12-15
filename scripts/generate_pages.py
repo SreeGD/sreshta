@@ -93,9 +93,9 @@ def page_shell(title_by_lang, body_html, css_rel="css/styles.css", js_rel="js", 
 </main>
 <footer class="site-footer">
 {multi_lang_block("p", {
-    "en": "SRESTHA &middot; ISKCON ABIDS, Hyderabad",
-    "kn": "SRESTHA &middot; ಇಸ್ಕಾನ್ ಆಬಿಡ್ಸ್, ಹೈದರಾಬಾದ್",
-    "te": "SRESTHA &middot; ఇస్కాన్ ఆబిడ్స్, హైదరాబాద్",
+    "en": "SRESTHA &middot; ISKCON South Bengaluru",
+    "kn": "SRESTHA &middot; ಇಸ್ಕಾನ್ ದಕ್ಷಿಣ ಬೆಂಗಳೂರು",
+    "te": "SRESTHA &middot; ఇస్కాన్ దక్షిణ బెంగళూరు",
 })}
 </footer>
 <script src="{js_rel}/i18n.js"></script>
