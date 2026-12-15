@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "Build a static website that creates awareness of His Divine Grace (HDG) A.C. Bhaktivedanta Swami Prabhupada ('Srila Prabhupada'), based on the SRESTHA_8-16_V12 camp book (ISKCON ABIDS, Hyderabad), with chapter content, per-chapter Q&A quizzes, a final combined score with a 70% passing threshold, a downloadable certificate of completion, and a trilingual English/Kannada/Telugu toggle."
+**Input**: User description: "Build a static website that creates awareness of His Divine Grace (HDG) A.C. Bhaktivedanta Swami Prabhupada ('Srila Prabhupada'), based on the SRESTHA_8-16_V12 camp book (ISKCON South Bengaluru), with chapter content, per-chapter Q&A quizzes, a final combined score with a 70% passing threshold, a downloadable certificate of completion, and a trilingual English/Kannada/Telugu toggle."
 
 **Amendment (2026-12-15)**: Scope expanded from bilingual (English/Kannada) to trilingual (English/Kannada/Telugu) at the user's request. Telugu content is a translation produced directly by the implementer (no separate Telugu source document was supplied), reviewed for fidelity to the English/Kannada meaning rather than extracted from a fourth source file.
 
