@@ -71,7 +71,7 @@ def multi_lang_block(tag, values, css_class=""):
     return "\n".join(parts)
 
 
-def page_shell(title_by_lang, body_html, css_rel="css/styles.css", js_rel="js", extra_head="", body_attrs=""):
+def page_shell(title_by_lang, body_html, css_rel="css/styles.css", js_rel="js", home_rel="index.html", extra_head="", body_attrs=""):
     title = " / ".join(title_by_lang[l] for l in LANGS)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -84,7 +84,7 @@ def page_shell(title_by_lang, body_html, css_rel="css/styles.css", js_rel="js", 
 <body{body_attrs}>
 {lang_toggle_html()}
 <header class="site-header">
-  <a class="site-title" href="index.html">
+  <a class="site-title" href="{home_rel}">
 {multi_lang_block("span", {l: esc(SITE_TITLE[l]) for l in LANGS})}
   </a>
 </header>
@@ -187,7 +187,7 @@ def build_chapters(chapters_data, quizzes_data):
 </article>
 {nav_links(prev_href, prev_label, next_href, next_label)}"""
 
-        html_doc = page_shell(title_vals, body, css_rel="../css/styles.css", js_rel="../js")
+        html_doc = page_shell(title_vals, body, css_rel="../css/styles.css", js_rel="../js", home_rel="../index.html")
         (chapters_dir / f"{cid}.html").write_text(html_doc, encoding="utf-8")
 
         if has_quiz:
@@ -232,7 +232,7 @@ def build_chapters(chapters_data, quizzes_data):
   <a class="nav-next" id="continue-link" href="#">{multi_lang_block("span", {l: esc(LABELS['continue'][l]) for l in LANGS})}</a>
 </nav>"""
 
-            quiz_html = page_shell(title_vals, quiz_body, css_rel="../css/styles.css", js_rel="../js")
+            quiz_html = page_shell(title_vals, quiz_body, css_rel="../css/styles.css", js_rel="../js", home_rel="../index.html")
             quiz_html = quiz_html.replace("</body>", '<script src="../js/progress.js"></script>\n<script src="../js/generated-quiz-meta.js"></script>\n<script src="../js/quiz.js"></script>\n</body>')
             (quizzes_dir / f"{cid}.html").write_text(quiz_html, encoding="utf-8")
 
