@@ -1,0 +1,10 @@
+# Source materials (large; not needed at runtime, content is pre-extracted into content/data/)
+SRESTHA_8-16_V12.pdf
+SRESTHA_8-16_V12_Kannada.pdf
+SRESTHA_8-16_V12_Kannada.docx
+
+# Dev-only Python virtualenv used for one-off content extraction tooling
+.venv-tools/
+
+# OS cruft
+.DS_Store

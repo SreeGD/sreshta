@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate of Completion / ಪ್ರಮಾಣಪತ್ರ / ధృవీకరణ పత్రం</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <input type="radio" name="lang" id="lang-en" value="en" checked>
+    <input type="radio" name="lang" id="lang-kn" value="kn">
+    <input type="radio" name="lang" id="lang-te" value="te">
+    <div class="lang-toggle" role="group" aria-label="Language / ಭಾಷೆ / భాష">
+      <label for="lang-en" class="lang-label">English</label>
+      <label for="lang-kn" class="lang-label">ಕನ್ನಡ</label>
+      <label for="lang-te" class="lang-label">తెలుగు</label>
+    </div>
+<header class="site-header">
+  <a class="site-title" href="index.html">
+<span data-lang="en">His Divine Grace — Srila Prabhupada</span>
+<span data-lang="kn">ಶ್ರೀಲ ಪ್ರಭುಪಾದರು</span>
+<span data-lang="te">శ్రీల ప్రభుపాదులు</span>
+  </a>
+</header>
+<main>
+<section class="certificate-page">
+  <h1><span data-lang="en">Certificate of Completion</span>
+<span data-lang="kn">ಪೂರ್ಣಗೊಳಿಸಿದ ಪ್ರಮಾಣಪತ್ರ</span>
+<span data-lang="te">పూర్తి చేసిన ధృవీకరణ పత్రం</span></h1>
+  <form id="certificate-form" class="certificate-form">
+    <label for="certificate-name"><span data-lang="en">Enter your name:</span>
+<span data-lang="kn">ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ:</span>
+<span data-lang="te">మీ పేరు నమోదు చేయండి:</span></label>
+    <input type="text" id="certificate-name" name="certificate-name" required>
+    <p class="field-error" id="name-error" hidden><span data-lang="en">Please enter your name.</span>
+<span data-lang="kn">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.</span>
+<span data-lang="te">దయచేసి మీ పేరు నమోదు చేయండి.</span></p>
+    <button type="submit" class="button" id="generate-certificate"><span data-lang="en">Generate certificate</span>
+<span data-lang="kn">ಪ್ರಮಾಣಪತ್ರ ರಚಿಸಿ</span>
+<span data-lang="te">ధృవీకరణ పత్రం రూపొందించండి</span></button>
+  </form>
+  <section id="certificate-root" hidden></section>
+  <button type="button" class="button" id="print-certificate" hidden><span data-lang="en">Print / Save as PDF</span>
+<span data-lang="kn">ಮುದ್ರಿಸಿ / PDF ಆಗಿ ಉಳಿಸಿ</span>
+<span data-lang="te">ప్రింట్ / PDFగా సేవ్ చేయండి</span></button>
+</section>
+</main>
+<footer class="site-footer">
+<p data-lang="en">SRESTHA &middot; ISKCON ABIDS, Hyderabad</p>
+<p data-lang="kn">SRESTHA &middot; ಇಸ್ಕಾನ್ ಆಬಿಡ್ಸ್, ಹೈದರಾಬಾದ್</p>
+<p data-lang="te">SRESTHA &middot; ఇస్కాన్ ఆబిడ్స్, హైదరాబాద్</p>
+</footer>
+<script src="js/i18n.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/generated-quiz-meta.js"></script>
+<script src="js/certificate.js"></script>
+</body>
+</html>
