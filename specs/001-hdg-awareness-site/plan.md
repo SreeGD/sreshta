@@ -7,9 +7,9 @@
 ## Summary
 
 A static, backend-less website that tells Srila Prabhupada's life story from the SRESTHA_8-16_V12
-camp book, in English and Kannada, with a short multiple-choice quiz after each chapter that has one
+camp book, in English, Kannada, and Telugu, with a short multiple-choice quiz after each chapter that has one
 in the source, a combined final score, and a certificate of completion for participants scoring 70%
-or higher. Content (chapter text, quiz questions/options/answers, in both languages) is authored once
+or higher. Content (chapter text, quiz questions/options/answers, in all three languages) is authored once
 as versioned JSON extracted from the source PDFs/DOCX, then rendered into plain static HTML pages
 checked into the repo — no runtime backend, no client-side build step, no framework. Quiz scoring,
 progress persistence, and certificate generation run entirely in the visitor's browser.
@@ -28,7 +28,8 @@ when the tab/session ends) and `localStorage` for the selected language preferen
 
 **Testing**: A small Python content-validation script (every chapter has the required fields; every
 quiz question has exactly 4 options and one valid correct-answer key; every English entity has a
-Kannada counterpart or an explicit "pending translation" marker) run before each content update.
+Kannada and Telugu counterpart, warning rather than failing when one falls back to English) run
+before each content update.
 Manual QA against `quickstart.md` scenarios (reading flow, per-chapter quiz flow, language toggle,
 70% threshold branching, certificate rendering, 360px mobile viewport) since there is no application
 server or API to drive automated integration tests against.
@@ -49,9 +50,9 @@ enhancement — per constitution Accessible & Device-Agnostic); only quiz scorin
 persistence, language-preference memory across pages, and certificate generation require JavaScript.
 No tracking/analytics/ads (per constitution).
 
-**Scale/Scope**: ~13 chapters, ~10 of them with a quiz (~35-45 multiple-choice questions total), 2
-languages (English, Kannada). Small enough that every page can be a plain static file; no pagination,
-search, or server capacity concerns.
+**Scale/Scope**: 13 chapters, 12 of them with a quiz (59 multiple-choice questions total), 3
+languages (English, Kannada, Telugu). Small enough that every page can be a plain static file; no
+pagination, search, or server capacity concerns.
 
 ## Constitution Check
 
@@ -59,14 +60,16 @@ search, or server capacity concerns.
 
 | Principle | Check | Result |
 |---|---|---|
-| I. Source Fidelity | Content authored once as versioned JSON extracted from the provided PDFs/DOCX (English already extracted to `content/raw/source-english.txt`; Kannada extraction is a Phase-0/implementation task); no invented facts/questions; gaps flagged, not guessed. | PASS |
+| I. Source Fidelity | Content authored once as versioned JSON extracted from the provided PDFs/DOCX (English and Kannada both extracted from real text layers; Telugu is a direct translation with no separate source document, reviewed for fidelity to the English/Kannada meaning); no invented facts/questions; one genuine source-book gap (a quiz question missing its answer options) excluded rather than guessed. | PASS |
 | II. Static-Site Simplicity | No backend, no database, no JS framework, no client build step; plain HTML/CSS/JS, deployable as flat files. The one-time Python generation script is a dev tool, not something a visitor or host ever runs. | PASS |
-| III. Accessible & Device-Agnostic | Chapter pages are statically generated with real text in the HTML (readable with JS off); responsive CSS for phones; language toggle implemented with a pure-CSS radio-button technique so it works per-page even without JS; only quiz scoring/certificate/cross-page language memory need JS. | PASS |
+| III. Accessible & Device-Agnostic | Chapter pages are statically generated with real text in the HTML (readable with JS off); responsive CSS for phones; language toggle implemented with a pure-CSS `:has()` + radio-button technique across all three languages so it works per-page even without JS; only quiz scoring/certificate/cross-page language memory need JS. | PASS |
 | IV. Respectful, Devotional Tone | Enforced via content-authoring review against the source book during Phase 0/1, not a runtime concern. | PASS (process gate) |
 | V. Verifiable, Honest Completion | Certificate only reachable via the 70%-threshold branch computed from actual latest per-chapter attempts (FR-005/006/007); no default-granted certificate. | PASS |
-| Content & Technology Constraints | No tracking/analytics/ads; content pipeline is PDFs/DOCX → versioned JSON/HTML, not runtime PDF parsing; bilingual scope explicitly stated in this feature's spec, matching the constitution's allowance. | PASS |
+| Content & Technology Constraints | No tracking/analytics/ads; content pipeline is PDFs/DOCX → versioned JSON/HTML, not runtime PDF parsing; trilingual scope (amended 2026-12-15 from the original bilingual scope) explicitly stated in this feature's spec. | PASS |
 
 No violations to justify; Complexity Tracking section is omitted.
+
+**Post-implementation re-check**: All rows above re-verified PASS after the site was built, content-validated (13 chapters, 59 questions, all three languages structurally consistent via `scripts/validate_content.py`), and published live. No new violations were introduced.
 
 **Post-Phase-1 re-check**: The Phase 1 design (`data-model.md`, `contracts/page-contracts.md`,
 `quickstart.md`) introduces no server component, no third-party dependency, no tracking, and keeps
@@ -92,44 +95,53 @@ specs/001-hdg-awareness-site/
 ```text
 index.html                  # Home page: intro to Srila Prabhupada, chapter list, language toggle
 chapters/
-├── 01-foundations-of-character.html
-├── 02-transformative-power-of-mentorship.html
-├── ... one static HTML file per chapter, generated from content/data/*/chapters.json
+├── foundations-of-character.html
+├── transformative-power-of-mentorship.html
+├── ... one static HTML file per chapter (filename = chapter id), generated from content/data/*/chapters.json
 quizzes/
-├── 01-foundations-of-character.html   # Only for chapters that have quiz questions
+├── foundations-of-character.html   # Only for chapters that have quiz questions
 ├── ... one static HTML file per chapter-with-a-quiz, generated from content/data/*/quizzes.json
 summary.html                 # Combined score across chapters + certificate-eligibility branch
 certificate.html             # Name entry + rendered, printable certificate
 css/
-└── styles.css                # Shared responsive styles, incl. the CSS-only language-toggle rules
+└── styles.css                # Shared responsive styles, incl. the CSS `:has()` language-toggle rules
 js/
 ├── i18n.js                   # Reads/writes the stored language preference, applies it on load
 ├── progress.js                # sessionStorage-backed per-chapter quiz state + combined scoring
 ├── quiz.js                    # Per-chapter quiz interaction/scoring logic
 ├── summary.js                 # Renders the combined summary + threshold branch
-└── certificate.js             # Name validation + certificate rendering/print trigger
+├── certificate.js             # Name validation + certificate rendering/print trigger
+└── generated-quiz-meta.js     # Generated: per-quiz-chapter titles/urls/question-counts for JS use
 content/
 ├── raw/
-│   ├── source-english.txt     # Already extracted via pdftotext (existing)
-│   └── source-kannada.txt     # Kannada extraction, added in Phase 0/implementation
+│   ├── source-english.txt     # pdftotext -layout extraction of the English PDF
+│   └── source-kannada.txt     # Whole-document Kannada extraction (chapter titles only; see below)
 └── data/
     ├── en/
     │   ├── chapters.json
     │   └── quizzes.json
-    └── kn/
-        ├── chapters.json
+    ├── kn/
+    │   ├── chapters.json       # Transcribed via page-by-page `pdftotext -layout` (real text layer)
+    │   └── quizzes.json
+    └── te/
+        ├── chapters.json       # Direct translation, no separate source document
         └── quizzes.json
 scripts/                        # Dev-only, not shipped as part of the site
-├── extract_kannada.py          # PDF/DOCX → content/raw/source-kannada.txt
-├── build_content_json.py       # content/raw/*.txt (manually curated) → content/data/*/*.json
-├── generate_pages.py           # content/data/*/*.json → index.html, chapters/*.html, quizzes/*.html
-└── validate_content.py         # Schema/consistency checks over content/data/*/*.json
+├── generate_pages.py           # content/data/*/*.json → index.html, chapters/*.html, quizzes/*.html, js/generated-quiz-meta.js
+└── validate_content.py         # Schema/cross-language consistency checks over content/data/*/*.json
 ```
 
 **Structure Decision**: Static multi-page site (no SPA router, no frontend/backend split). Content is
 single-sourced as JSON and rendered once into committed static HTML by a dev-only Python script, so
 the shipped site is just flat files with light client-side JS layered on top for quiz/certificate
 interactivity and cross-page language memory.
+
+**Deviation from the original plan**: `extract_kannada.py` and `build_content_json.py` were not built
+as separate scripts. Whole-document Kannada extraction (`content/raw/source-kannada.txt`) turned out
+to contain only chapter titles as real text, with lesson/quiz bodies appearing blank — but a later,
+page-by-page `pdftotext -layout` pass found a real, clean Kannada text layer after all, so the
+Kannada JSON was authored directly from that per-page extraction rather than through an intermediate
+raw-text-curation script.
 
 ## Complexity Tracking
 

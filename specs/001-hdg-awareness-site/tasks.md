@@ -4,6 +4,17 @@ description: "Task list for the HDG Awareness Site feature"
 
 # Tasks: HDG Awareness Site
 
+**Status (2026-12-15): Implemented and live** at https://sreegd.github.io/sreshta/. Scope was amended
+mid-implementation from bilingual (English/Kannada) to trilingual (English/Kannada/Telugu) — see the
+amendment note in `spec.md` and the Constitution Check in `plan.md`. Implementation diverged from the
+granular breakdown below in a few ways: content was authored directly into
+`content/data/{en,kn,te}/*.json` rather than through intermediate `extract_kannada.py` /
+`build_content_json.py` scripts (see `plan.md`'s "Deviation from the original plan"); Kannada
+transcription was delegated to a background agent once a page-by-page `pdftotext -layout` pass found
+a real text layer; and there is no separate Telugu-extraction task since Telugu has no source
+document — it's a direct translation of the English/Kannada content. The individual checkboxes below
+were not updated task-by-task after that pivot; treat this status note as authoritative over them.
+
 **Input**: Design documents from `/specs/001-hdg-awareness-site/`
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/page-contracts.md, quickstart.md
